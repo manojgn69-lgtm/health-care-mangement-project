@@ -1,0 +1,18 @@
+{% extends "core/base.html" %}{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="bar"><h1>{{ title }}</h1>
+<form method="get">{% if searchable %}<input class="input" name="q" placeholder="Search…" value="{{ request.GET.q }}">{% endif %}</form>
+{% if can_edit %}<a class="btn" href="{% url key|add:'_add' %}">+ Add</a>{% endif %}</div>
+<table><tr>{% for c in columns %}<th>{{ c|cut:"_"|title }}</th>{% endfor %}<th></th></tr>
+{% for obj, vals in rows %}<tr>
+{% for v in vals %}<td>{{ v|default_if_none:"—" }}</td>{% endfor %}
+<td class="act">
+{% if key == "patient" %}<a href="{% url 'patient_detail' obj.pk %}">View</a>{% endif %}
+{% if can_edit %}<a href="{% url key|add:'_edit' obj.pk %}">Edit</a>
+{% if key == "admission" and obj.is_active %}<form method="post" action="{% url 'discharge' obj.pk %}">{% csrf_token %}<button class="lnk">Discharge</button></form>{% endif %}
+{% if key == "invoice" and obj.status == "unpaid" %}<form method="post" action="{% url 'mark_paid' obj.pk %}">{% csrf_token %}<button class="lnk">Mark paid</button></form>{% endif %}
+{% if key == "appointment" and obj.status == "booked" %}<form method="post" action="{% url 'cancel_appointment' obj.pk %}">{% csrf_token %}<button class="lnk">Cancel</button></form>{% endif %}
+<a class="red" href="{% url key|add:'_delete' obj.pk %}">Delete</a>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="{{ columns|length|add:1 }}">Nothing here yet.</td></tr>{% endfor %}</table>
+{% if is_paginated %}<p class="pager">{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">← Prev</a>{% endif %} Page {{ page_obj.number }} of {{ paginator.num_pages }} {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next →</a>{% endif %}</p>{% endif %}
+{% endblock %}

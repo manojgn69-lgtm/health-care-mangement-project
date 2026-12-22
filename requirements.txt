@@ -1,0 +1,8 @@
+Django>=5.0,<6.0
+channels>=4.0
+daphne>=4.0
+djangorestframework>=3.15
+# Production extras (uncomment as needed):
+# psycopg2-binary   # PostgreSQL
+# mysqlclient       # MySQL
+# channels-redis    # multi-process WebSocket layer

@@ -1,0 +1,4 @@
+{% extends "core/base.html" %}{% block title %}Beds{% endblock %}{% block content %}
+<h1>Bed availability <small id="live-text" class="muted"></small></h1>
+<div class="beds" id="beds">{% for b in beds %}<div class="bed {% if b.is_occupied %}occ{% else %}free{% endif %}"><b>{{ b.number }}</b><small>{{ b.ward }}</small><em>{% if b.is_occupied %}Occupied{% else %}Free{% endif %}</em></div>{% endfor %}</div>
+{% endblock %}

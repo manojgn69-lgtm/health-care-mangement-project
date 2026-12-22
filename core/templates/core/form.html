@@ -1,0 +1,7 @@
+{% extends "core/base.html" %}{% block content %}
+<h1>{{ title }}</h1>
+<form method="post" class="formbox">{% csrf_token %}
+{{ form.non_field_errors }}
+{% for f in form %}<label>{{ f.label }}{{ f }}{{ f.errors }}</label>{% endfor %}
+<button class="btn">Save</button> <a href="javascript:history.back()">Cancel</a></form>
+{% endblock %}

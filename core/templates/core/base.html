@@ -1,0 +1,28 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}HMS{% endblock %} · CityCare Hospital</title>
+<link rel="stylesheet" href="{% static 'style.css' %}"></head>
+<body>
+{% if user.is_authenticated %}
+<aside class="side"><div class="brand"><img src="{% static 'img/logo.svg' %}" alt=""><span>CityCare HMS</span></div>
+<nav>
+<a href="{% url 'dashboard' %}">Dashboard</a>
+<a href="{% url 'patient_list' %}">Patients</a>
+<a href="{% url 'doctor_list' %}">Doctors</a>
+<a href="{% url 'appointment_list' %}">Appointments</a>
+<a href="{% url 'admission_list' %}">Admissions</a>
+<a href="{% url 'bed_list' %}">Beds</a>
+<a href="{% url 'record_list' %}">Medical Records</a>
+<a href="{% url 'medicine_list' %}">Pharmacy</a>
+<a href="{% url 'invoice_list' %}">Billing</a>
+{% if user.is_superuser %}<a href="/admin/">Admin panel</a>{% endif %}
+</nav>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn ghost">Log out ({{ user.username }})</button></form>
+</aside>{% endif %}
+<main>
+{% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+<div id="toasts"></div>
+{% if user.is_authenticated %}<script src="{% static 'live.js' %}"></script>{% endif %}
+</body></html>

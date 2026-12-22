@@ -1,0 +1,24 @@
+{% extends "core/base.html" %}{% load static %}{% block title %}Register{% endblock %}{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-art">
+      <img src="{% static 'img/login-hero.jpg' %}" alt="CityCare Hospital Management illustration">
+      <div class="auth-caption">
+        <h2>CityCare HMS</h2>
+        <p>Unified care for patients, appointments, beds, records &amp; pharmacy.</p>
+      </div>
+    </div>
+    <form method="post" class="formbox auth-form">{% csrf_token %}
+      <div>
+        <h1>Create account</h1>
+        <p class="auth-sub">Join your team on CityCare HMS</p>
+      </div>
+      {{ form.non_field_errors }}
+      {% for f in form %}<label>{{ f.label }}{{ f }}{% if f.help_text %}<small>{{ f.help_text|safe }}</small>{% endif %}{{ f.errors }}</label>{% endfor %}
+      <button class="btn">Register</button>
+      <p class="alt">Already have an account?</p>
+      <a class="btn ghost" href="{% url 'login' %}">Back to sign in</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

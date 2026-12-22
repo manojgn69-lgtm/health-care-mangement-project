@@ -1,0 +1,7 @@
+{% extends "core/base.html" %}{% block content %}
+<h1>{{ p.name }}</h1><p>{{ p.age }} yrs · {{ p.get_gender_display }} · {{ p.phone }} · Blood group {{ p.blood_group|default:"—" }}</p>
+<h2>Appointments</h2><ul>{% for a in appointments %}<li>{{ a.date }} {{ a.time|time:"H:i" }} — {{ a.doctor }} ({{ a.status }})</li>{% empty %}<li>None</li>{% endfor %}</ul>
+<h2>Admissions</h2><ul>{% for a in admissions %}<li>{{ a.bed }} from {{ a.admitted_on|date:"d M Y" }}{% if a.discharged_on %} to {{ a.discharged_on|date:"d M Y" }}{% else %} (current){% endif %}</li>{% empty %}<li>None</li>{% endfor %}</ul>
+{% if records is not None %}<h2>Medical records</h2><ul>{% for r in records %}<li><b>{{ r.visit_date }}</b> {{ r.diagnosis }} — {{ r.prescription }}</li>{% empty %}<li>None</li>{% endfor %}</ul>{% endif %}
+<h2>Invoices</h2><ul>{% for i in invoices %}<li>#{{ i.pk }} {{ i.description }} — ₹{{ i.amount }} ({{ i.status }})</li>{% empty %}<li>None</li>{% endfor %}</ul>
+{% endblock %}
